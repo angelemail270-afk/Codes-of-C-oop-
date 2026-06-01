@@ -1,0 +1,107 @@
+ Function overlading  
+CLASS PROGRAM:
+#include <iostream>
+using namespace std;
+class overload{
+    public:
+    
+    int area(int a){
+        return a*a;
+    }
+    int area(int a,int b){
+        return a*b;
+    }
+    double area (double a){
+        return a*a*3.14;
+}
+};
+int main()
+{ 
+    int side;
+    cout<<"enter side of square";
+    cin>>side;
+    overload obj;
+    cout<<obj.area(side);
+    int length,breadth;
+    cout<<"enter l and b";
+    cin>>length>>breadth;
+    cout<<obj.area(length,breadth);
+    double radius;
+    cout<<"enter radius";
+    cin>>radius;
+    cout<<obj.area(radius);
+ 
+
+    return 0;
+}
+
+
+performing function overloading, here are some examples and questions related to function overloading 
+
+1.The Shape Shifter (Easy)
+@The goal here is to handle different geometric inputs using the same function name.
+Task: Create a class or set of functions named calculate Area.
+#Version 1: Takes one int (side) to calculate the area of a square.
+#Version 2: Takes two int parameters (length, width) to calculate the area of a rectangle.
+#Version 3: Takes one double (radius) to calculate the area of a circle.
+
+
+2. The Multi-Type Adder (Medium-Easy)
+This explores how overloading handles different data types, including strings.
+#Task: Create a function named combine.
+#Version 1: Adds two int values and returns the sum.
+#Version 2: Concatenates two string objects and returns the result.
+#Version 3: Takes an int and a string (in that order) and returns a string where the number is appended to the text (e.g., 5 and "stars" becomes "5 stars")
+
+.
+3. The Data Logger (Medium)
+In real-world scenarios, overloading is often used to provide varying levels of detail to a logging system.
+
+Task: Create a function named logMessage.
+
+Level 1: Accepts a single string (the message).
+
+Level 2: Accepts a string (message) and an int (error code).
+
+Level 3: Accepts a string (message), an int (error code), and a bool (isCritical).
+
+
+
+Requirement: Ensure that calling logMessage("System Start") doesn't conflict with a version that has default arguments.
+
+
+
+
+4. The Ambiguity Trap (Medium-Hard)
+This question tests your understanding of how the compiler decides which function to call when things get blurry.
+
+Task: Write a program with the following two functions:
+
+void showData(int x, double y = 1.1)
+
+void showData(int x)
+
+The Challenge: Try to call showData(10).
+
+Observe the compiler error.
+
+Explain in a code comment why the compiler is confused (Ambiguous Call).
+
+Refactor the code so that you can still provide a default value for the double without causing a conflict with the single-parameter version.
+
+
+
+
+
+5. The Precision Master (Hard)
+This dives into Type Promotion and Type Conversion rules.
+
+Task: Create three overloaded functions:
+
+void process(float f)
+
+void process(double d)
+
+void process(long double ld)
+
+The Challenge:

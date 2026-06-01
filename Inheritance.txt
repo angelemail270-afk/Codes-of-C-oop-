@@ -1,0 +1,170 @@
+//Inheritance: property of one class are inherited by another class 
+//defined as: one class acquires the properties of other class (at least two classes required)
+//Base class/super class/parent class: class from which property to be inherited.
+//Derived class/sub-class/child-class: class which inherits the properties 
+//Advantages: code reusability, maintainability, extension can also be done by this.
+//Types of inheritance
+1//SINGLE LEVEL INHERITANCE: One base class and One derived class
+2//MULTIPLE INHERITANCE : more than one base class, and one derived class.
+3//MULTI-LEVEL INHEITANCE : one base class 1 ,derived class of base 1, now derived class becomes base class 2 for derived class 1.
+4//HIERARCHIAL : one base class and more tan one derived class
+5//HYBRID : Any of the above mixed.
+ 
+///SINGLE LEVEL INHERITANCE :
+ #include <iostream>
+using namespace std;
+
+// Base class definition
+class base {
+    int a;   // private member (not accessible outside base)
+public:
+    int b = 200;   // public member, initialized to 200
+
+    // Constructor of base class
+    base() {
+        cout << "Base class constructor\n";  // runs first when object is created
+    }
+
+    // Method to calculate square of a number
+    void square(int n) {
+        cout << "square of " << n << " is " << n * n;  // prints square
+    }
+
+protected:
+    int c = 300;   // protected member, accessible in derived class
+};
+
+// Derived class inherits publicly from base
+class derived : public base {
+public:
+    // Constructor of derived class
+    derived() {
+        cout << "derived class constructor ";  // runs after base constructor
+    }
+
+    // Method to display sum of b (public) and c (protected)
+    void display() {
+        cout << "Sum of b+c " << b + c;  // prints sum of 200 + 300 = 500
+    }
+};
+
+int main() {
+    derived obj;       // creates object → calls base constructor, then derived constructor
+    obj.square(5);     // calls base class method → prints square of 5
+    obj.display();     // calls derived class method → prints sum of b+c
+    return 0;
+}
+
+
+///MULTIPLE INHERITANCE 
+#include <iostream>
+using namespace std;
+
+// Class for factorial
+class fac {
+public:
+    // Constructor prints when object is created
+    fac() {
+        cout << "fac constructor";
+    }
+
+    // Recursive factorial function
+    int fact(int n) {
+        if (n == 0)
+            return 1;          // base case: factorial(0) = 1
+        else
+            return n * fact(n - 1);  // recursive call
+    }
+};
+
+// Class for square
+class fac1 {
+public:
+    int square(int n) {
+        return n * n;   // returns square of n
+    }
+};
+
+// Demo class inherits from both fac1 and fac
+class demo : public fac1, public fac {
+public:
+    // Constructor prints when demo object is created
+    demo() {
+        cout << "demo constructor";
+    }
+};
+
+int main() {
+    demo obj;   // First fac constructor runs, then demo constructor
+
+    // Print the results of square and factorial
+    cout << obj.square(5);   // prints 25
+    cout << obj.fact(4);     // prints 24
+
+    return 0;
+}
+//TO EXECUTE DISPLAY FUNCTION IN ABOVE CODE USE SCOPE RESOLUTION AS WITHOUT IT COMPILER GETS AMBIGUOUS 
+#include <iostream>
+using namespace std;
+
+// Base class fac
+class fac {
+public:
+    fac() {
+        cout << "fac constructor ";   // prints when fac part of demo is constructed
+    }
+    int fact(int n) {
+        if (n == 0)
+            return 1;                 // base case for factorial
+        else
+            return n * fact(n - 1);   // recursive factorial
+    }
+    void display() {
+        cout << "display from fac ";  // fac’s own display
+    }
+};
+
+// Base class fac1
+class fac1 {
+public:
+    int square(int n) {
+        return n * n;                 // returns square of n
+    }
+    void display() {
+        cout << "display from fac1 "; // fac1’s own display
+    }
+};
+
+// Derived class demo inherits from both fac1 and fac
+class demo : public fac1, public fac {
+public:
+    demo() {
+        cout << "demo constructor ";  // prints when demo object is created
+    }
+    void display() {
+        cout << "display from demo "; // demo’s own display
+    }
+};
+
+int main() {
+    demo obj;   // Construction order: fac constructor → demo constructor
+
+    // Call demo’s own display()
+    obj.display();
+
+    // Explicitly call fac’s display() using scope resolution
+    obj.fac::display();
+
+    // Explicitly call fac1’s display() using scope resolution
+    obj.fac1::display();
+
+    return 0;
+}
+
+///MULTI LEVEL INHERITANCE
+#include<iostream>
+using namespace std;
+
+
+
+
